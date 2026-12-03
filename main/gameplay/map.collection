@@ -61,6 +61,12 @@ embedded_instances {
   "load_dynamically: true\\n"
   "\"\n"
   "}\n"
+  "embedded_components {\n"
+  "  id: \"explosion-factory\"\n"
+  "  type: \"factory\"\n"
+  "  data: \"prototype: \\\"/main/gameplay/explosion.go\\\"\\n"
+  "\"\n"
+  "}\n"
   ""
 }
 embedded_instances {

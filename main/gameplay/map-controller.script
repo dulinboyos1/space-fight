@@ -86,11 +86,6 @@ local function load_map(name)
 	end)
 end
 
-
-local function get_players()
-	return self.players
-end
-
 local function create_bullet(position, rotation, tint)
 	local bulletId = factory.create(bulletFactory, position, rotation, {}, 1)
 	go.set(msg.url("map", bulletId, "sprite"), "tint", tint)
@@ -106,7 +101,6 @@ local function init_bullet(id, bullet, sender)
 end
 
 local function impact_bullet(id, bullet, bullets, own_event, other_event, type, map, players)
-	print("Bullet collision event")
 	for i, callback in ipairs(bullet.onImpact) do
 		bulletCallbacks.impact[callback](id, bullet, bullets, own_event, other_event, type, map, players)
 	end

@@ -23,8 +23,9 @@ local function sign(x)
 end
 
 local function destroyCharacter(self)
-	msg.post("/ui#map", "setHealth", {player = self.number, health = self.health})
+	msg.post("/ui#map", "setHealth", {player = self.number, health = 0})
 	msg.post("/controller#map-controller", "character_destroyed", {number = self.number})
+	self.destroyed = true
 	go.delete(".", true)
 end
 
@@ -53,7 +54,20 @@ local function mergeTables(base, override)
 		if type(value) == "table" and type(base[key]) == "userdata" then
 			base[key] = tableToVectorOverride(base[key], value) -- Override vector components
 		elseif type(value) == "table" and #value == 0 and type(base[key]) == "table" and #value == 0 then
-			mergeTables(base[key], value)
+			mergeTables(base[key], value) -- If it is a table but not a list
+		elseif type(value) == "table" then -- If it is a list
+			-- Copy all element (To prevent original table referencing)
+			print("Before: ")
+			pprint(override[key])
+			base[key] = {}
+			for i, entry in ipairs(value) do
+				base[key][i] = entry
+			end
+			print("Overriding list "..key.." with: ")
+			pprint(value)
+			print("After: ")
+			pprint(override[key])
+			print("--")
 		else
 			base[key] = value
 			print("Overriding "..key.." with: ")
@@ -77,6 +91,7 @@ function init(self)
 	self.position = go.get_position()
 	self.rotation = go.get_rotation()
 	self.direction = vmath.vector3(1,0,0)
+	self.destroyed = false
 
 	-- IF A PROPERTY IS NIL IT MUST BE EDITED VIA /config/defaults.json and not here
 	
@@ -513,13 +528,14 @@ function on_message(self, message_id, message, sender)
 			
 		go.set_position(newpos)
 	elseif message_id == hash("damage") then
+		print("damage received ",message.damage)
 		msg.post("#damageCircle", "enable")
 		timer.delay(damageTime, false, resetDamageCircle)
 
 		self.health = self.health - message.damage
 		msg.post("/ui#map", "setHealth", {player = self.number, health = self.health})
 
-		if self.health <= 0 then -- Player is dead
+		if self.health <= 0 and not self.destroyed then -- Player is dead
 			destroyCharacter(self)
 		end
 	elseif message_id == hash("property_override") then

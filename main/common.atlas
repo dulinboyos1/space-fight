@@ -32,4 +32,7 @@ images {
 images {
   image: "/assets/Resume Button.png"
 }
+images {
+  image: "/assets/Explosion.png"
+}
 extrude_borders: 2

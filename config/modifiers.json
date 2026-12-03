@@ -110,7 +110,8 @@
 			"/bullet.speed":"200%",
 			"#bulletSpeed":"200%",
 			"bullet.damage":"-10%",
-			"weapon.fireTime":"+20%"
+			"weapon.fireTime":"+20%",
+			"weapon.inaccuracy":"-20%"
 		},
 		"img":"railgun"
 	},
@@ -130,7 +131,8 @@
 		"desc":"Bullets explode on impact",
 		"properties":{
 			"bullet.onImpact":["explode"],
-			"bullet.damage":"-10%"
+			"bullet.damage":"-10%",
+			"bullet.radius":"200%"
 		},
 		"img":"none"
 	},

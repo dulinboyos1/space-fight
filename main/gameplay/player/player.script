@@ -24,6 +24,7 @@ local function getByPath(table, path)
 		end
 		value = value[key]
 	end
+	
 	return value
 end
 
@@ -85,7 +86,14 @@ local function getModifiers(self)
 			elseif property.type == "LIST" then
 				local currentValue = getByPath(overrides, property.name)
 				if currentValue == nil then
-					currentValue = getByPath(settings.defaults, property.name)
+					local settingsValue = getByPath(settings.defaults, property.name)
+					-- Settings value is a reference to settings.default.[path]
+					-- We must break the reference to prevent the original table from being accidentally mutated
+					-- We do this by copying all fields of the table into a new table so they are independent
+					currentValue = {}
+					for key, value in pairs(settingsValue) do
+						currentValue[key] = value
+					end
 					if currentValue == nil then
 						error("CRITICAL ERROR IN PARSING MODIFIER PROPERTY, "..property.name, 0)
 					end
