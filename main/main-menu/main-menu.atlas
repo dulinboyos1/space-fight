@@ -7,4 +7,7 @@ images {
 images {
   image: "/assets/Quit Button.png"
 }
+images {
+  image: "/assets/Title.png"
+}
 extrude_borders: 2
